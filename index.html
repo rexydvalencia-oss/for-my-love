@@ -279,44 +279,63 @@
       color: #d6cceb;
     }
 
-    /* ---- Featured Polaroid ---- */
-    .featured-photo-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 26px;
+    /* ---- 6-Photo Polaroid Gallery ---- */
+    .gallery-heading {
+      font-family: "Press Start 2P", monospace;
+      font-size: 10px;
+      color: var(--ink);
+      text-align: center;
+      margin: 26px 0 16px;
+      padding-top: 18px;
+      border-top: 3px dashed #c9bddb;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 8px;
     }
 
     .polaroid {
       background: #ffffff;
-      border: var(--border);
-      box-shadow: 6px 6px 0px var(--ink);
-      padding: 10px 10px 16px;
-      max-width: 310px;
-      width: 100%;
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      padding: 8px 8px 12px;
       text-align: center;
       cursor: zoom-in;
-      transform: rotate(-1.2deg);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
+    .polaroid:nth-child(odd) {
+      transform: rotate(-1.2deg);
+    }
+
+    .polaroid:nth-child(even) {
+      transform: rotate(1.2deg);
+    }
+
     .polaroid:hover {
-      transform: rotate(0deg) scale(1.02);
-      box-shadow: 8px 8px 0px var(--accent);
+      transform: rotate(0deg) scale(1.04);
+      box-shadow: 6px 6px 0px var(--accent);
+      z-index: 3;
+      position: relative;
     }
 
     .polaroid img {
       width: 100%;
-      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
       display: block;
-      border: 3px solid var(--ink);
+      border: 2px solid var(--ink);
     }
 
     .polaroid-caption {
       font-family: "Press Start 2P", monospace;
-      font-size: 8px;
+      font-size: 7px;
       color: #4f4666;
-      margin-top: 12px;
-      line-height: 1.5;
+      margin-top: 10px;
+      line-height: 1.4;
     }
 
     /* ---- Letter Text ---- */
@@ -517,7 +536,11 @@
       cursor: pointer;
     }
 
-    @media (max-width: 580px) {
+    @media (max-width: 620px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
       .letter-card {
         padding: 24px 18px 28px;
       }
@@ -557,9 +580,9 @@
     </div>
   </div>
 
-  <!-- Lightbox for full-size photo -->
+  <!-- Lightbox for full-size photo viewing -->
   <div class="lightbox" id="lightbox">
-    <img src="0dabd5b8-e406-4fd0-87c2-a9ba32cf37cd.jpg" alt="Memory #01 Full View" />
+    <img id="lightbox-img" src="" alt="Full View" />
   </div>
 
   <!-- Main Content -->
@@ -581,14 +604,6 @@
         </div>
       </section>
 
-      <!-- Featured Polaroid Photo -->
-      <div class="featured-photo-wrap">
-        <div class="polaroid" id="polaroid-btn" title="Tap to zoom">
-          <img src="0dabd5b8-e406-4fd0-87c2-a9ba32cf37cd.jpg" alt="Memory #01" />
-          <div class="polaroid-caption">OUR FAVORITE LITTLE WORLD</div>
-        </div>
-      </div>
-
       <!-- Updated Letter -->
       <div class="letter-body">
         <p>
@@ -606,6 +621,35 @@
         <p>
           I love you truly, my love. In my own ways, I will give you the world, my future BM. I love you so much.
         </p>
+      </div>
+
+      <!-- 6 Unique Photos Gallery (1 of each) -->
+      <div class="gallery-heading">OUR FAVORITE MOMENTS</div>
+      <div class="gallery-grid">
+        <div class="polaroid" data-src="0dabd5b8-e406-4fd0-87c2-a9ba32cf37cd.jpg" title="Tap to zoom">
+          <img src="0dabd5b8-e406-4fd0-87c2-a9ba32cf37cd.jpg" alt="Memory #01" />
+          <div class="polaroid-caption">MEMORY #01</div>
+        </div>
+        <div class="polaroid" data-src="16837ddb-fc5d-4297-96a5-0606385aef2e.jpg" title="Tap to zoom">
+          <img src="16837ddb-fc5d-4297-96a5-0606385aef2e.jpg" alt="Memory #02" />
+          <div class="polaroid-caption">MEMORY #02</div>
+        </div>
+        <div class="polaroid" data-src="1e781982-480d-402d-9a65-da38430d0de9.jpg" title="Tap to zoom">
+          <img src="1e781982-480d-402d-9a65-da38430d0de9.jpg" alt="Memory #03" />
+          <div class="polaroid-caption">MEMORY #03</div>
+        </div>
+        <div class="polaroid" data-src="3da37e7f-27f1-4fed-93a4-9f9655819b8c.jpg" title="Tap to zoom">
+          <img src="3da37e7f-27f1-4fed-93a4-9f9655819b8c.jpg" alt="Memory #04" />
+          <div class="polaroid-caption">MEMORY #04</div>
+        </div>
+        <div class="polaroid" data-src="90838690-1551-4148-a165-fe7752e56d12.jpg" title="Tap to zoom">
+          <img src="90838690-1551-4148-a165-fe7752e56d12.jpg" alt="Memory #05" />
+          <div class="polaroid-caption">MEMORY #05</div>
+        </div>
+        <div class="polaroid" data-src="dcb44bf1-2793-4ccb-959e-0829dd54c820.jpg" title="Tap to zoom">
+          <img src="dcb44bf1-2793-4ccb-959e-0829dd54c820.jpg" alt="Memory #06" />
+          <div class="polaroid-caption">MEMORY #06</div>
+        </div>
       </div>
 
       <div class="letter-closing">
@@ -639,3 +683,366 @@
         <input class="vol-slider" id="vol-slider" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" />
         <button class="ctrl-btn pink" id="finale-btn" type="button">FINALE</button>
       </div>
+    </div>
+
+    <div class="progress-row">
+      <div class="progress-track" id="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="time-label" id="time-label">0:00 / 0:00</div>
+    </div>
+  </div>
+
+  <audio id="bg-music" src="daylight.mp3" loop preload="auto"></audio>
+
+  <script>
+    // ---- Elements ----
+    const envelopeScreen = document.getElementById("envelope-screen");
+    const openBtn = document.getElementById("open-btn");
+    const letterCard = document.getElementById("letter-card");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+
+    const audio = document.getElementById("bg-music");
+    const playPauseBtn = document.getElementById("play-pause-btn");
+    const muteBtn = document.getElementById("mute-btn");
+    const volSlider = document.getElementById("vol-slider");
+    const trackStatus = document.getElementById("track-status");
+    const eqBars = document.getElementById("eq-bars");
+    const progressTrack = document.getElementById("progress-track");
+    const progressFill = document.getElementById("progress-fill");
+    const timeLabel = document.getElementById("time-label");
+    const finaleBtn = document.getElementById("finale-btn");
+
+    // ---- Lightbox for all 6 photos ----
+    document.querySelectorAll(".polaroid").forEach((card) => {
+      card.addEventListener("click", () => {
+        lightboxImg.src = card.getAttribute("data-src");
+        lightbox.classList.add("open");
+      });
+    });
+
+    lightbox.addEventListener("click", () => {
+      lightbox.classList.remove("open");
+    });
+
+    // ---- Countdown to January 1, 2027 ----
+    const targetDate = new Date("2027-01-01T00:00:00").getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown-label").textContent = "HAPPY FIRST NEW YEAR TOGETHER";
+        document.getElementById("cd-days").textContent = "20";
+        document.getElementById("cd-hours").textContent = "27";
+        document.getElementById("cd-mins").textContent = "01";
+        document.getElementById("cd-secs").textContent = "01";
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ---- Audio Controls ----
+    let isPlaying = false;
+    function formatTime(sec) {
+      if (!isFinite(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateAudioUI() {
+      playPauseBtn.textContent = isPlaying ? "PAUSE" : "PLAY";
+      eqBars.classList.toggle("playing", isPlaying && !audio.muted);
+      trackStatus.textContent = audio.muted
+        ? "MUTED"
+        : isPlaying
+        ? "NOW PLAYING"
+        : "PAUSED";
+    }
+
+    audio.addEventListener("timeupdate", () => {
+      if (audio.duration) {
+        progressFill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+        timeLabel.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+      }
+    });
+
+    progressTrack.addEventListener("click", (e) => {
+      if (!audio.duration) return;
+      const rect = progressTrack.getBoundingClientRect();
+      const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+      audio.currentTime = ratio * audio.duration;
+    });
+
+    volSlider.addEventListener("input", () => {
+      audio.volume = Number(volSlider.value);
+      if (audio.volume > 0 && audio.muted) {
+        audio.muted = false;
+        muteBtn.textContent = "MUTE";
+      }
+      updateAudioUI();
+    });
+
+    playPauseBtn.addEventListener("click", () => {
+      if (audio.paused) {
+        audio
+          .play()
+          .then(() => {
+            isPlaying = true;
+            updateAudioUI();
+          })
+          .catch(() => {});
+      } else {
+        audio.pause();
+        isPlaying = false;
+        updateAudioUI();
+      }
+    });
+
+    muteBtn.addEventListener("click", () => {
+      audio.muted = !audio.muted;
+      muteBtn.textContent = audio.muted ? "UNMUTE" : "MUTE";
+      updateAudioUI();
+    });
+
+    openBtn.addEventListener("click", () => {
+      envelopeScreen.classList.add("hidden");
+      letterCard.classList.add("visible");
+      audio.volume = Number(volSlider.value);
+      audio
+        .play()
+        .then(() => {
+          isPlaying = true;
+          updateAudioUI();
+        })
+        .catch(() => {
+          isPlaying = false;
+          updateAudioUI();
+        });
+      triggerFinale(5);
+    });
+
+    // ---- Upgraded Fireworks & Sky Glow Engine ----
+    const canvas = document.getElementById("fireworks-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    const stars = Array.from({ length: 130 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height * 0.88,
+      size: Math.random() < 0.72 ? 2 : 3,
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * 0.025 + 0.008,
+    }));
+
+    const palettes = [
+      ["#ff5c8a", "#ff99b8", "#fff0f5"],
+      ["#ffd166", "#ffe9a8", "#ffffff"],
+      ["#80ffdb", "#64dfdf", "#e0fbfc"],
+      ["#c77dff", "#e0aaff", "#f8edff"],
+      ["#ff9f1c", "#ffbf69", "#fff4e0"],
+      ["#72efdd", "#ff5c8a", "#ffd166"],
+    ];
+
+    const rockets = [];
+    const particles = [];
+    let skyFlash = null;
+
+    function launchFirework(targetX, targetY) {
+      const tx = targetX ?? Math.random() * canvas.width * 0.84 + canvas.width * 0.08;
+      const ty = targetY ?? Math.random() * canvas.height * 0.44 + canvas.height * 0.07;
+      const palette = palettes[Math.floor(Math.random() * palettes.length)];
+
+      rockets.push({
+        x: tx + (Math.random() * 140 - 70),
+        y: canvas.height + 12,
+        targetX: tx,
+        targetY: ty,
+        speed: 9 + Math.random() * 3,
+        color: palette[0],
+        palette,
+        trail: [],
+      });
+    }
+
+    function explode(x, y, palette) {
+      skyFlash = { x, y, color: palette[0], alpha: 0.22 };
+
+      const roll = Math.random();
+      const mode = roll < 0.28 ? "heart" : roll < 0.52 ? "ring" : "willow";
+      const count = mode === "heart" ? 105 : mode === "ring" ? 72 : 95;
+
+      for (let i = 0; i < count; i++) {
+        let vx, vy;
+        if (mode === "heart") {
+          const t = (Math.PI * 2 * i) / count;
+          const s = 0.22 + Math.random() * 0.06;
+          vx = 16 * Math.pow(Math.sin(t), 3) * s;
+          vy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * s;
+        } else if (mode === "ring") {
+          const angle = (Math.PI * 2 * i) / count;
+          const power = 4.5 + Math.random() * 0.4;
+          vx = Math.cos(angle) * power;
+          vy = Math.sin(angle) * power;
+        } else {
+          const angle = Math.random() * Math.PI * 2;
+          const power = Math.random() * 5.6 + 1.2;
+          vx = Math.cos(angle) * power;
+          vy = Math.sin(angle) * power;
+        }
+
+        particles.push({
+          x,
+          y,
+          vx,
+          vy,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          alpha: 1,
+          decay: mode === "willow" ? 0.0085 + Math.random() * 0.008 : 0.011 + Math.random() * 0.009,
+          size: Math.random() < 0.4 ? 4 : 3,
+          gravity: mode === "willow" ? 0.055 : 0.04,
+          drag: 0.968,
+          sparkle: Math.random() < 0.45,
+          trail: [],
+        });
+      }
+    }
+
+    function triggerFinale(shots = 7) {
+      for (let i = 0; i < shots; i++) {
+        setTimeout(() => {
+          launchFirework(
+            Math.random() * canvas.width * 0.82 + canvas.width * 0.09,
+            Math.random() * canvas.height * 0.42 + canvas.height * 0.08
+          );
+        }, i * 240);
+      }
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      launchFirework(e.clientX, e.clientY);
+    });
+
+    finaleBtn.addEventListener("click", () => triggerFinale(8));
+
+    let lastAuto = 0;
+    function animate(ts) {
+      ctx.fillStyle = "rgba(10, 10, 30, 0.2)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (skyFlash && skyFlash.alpha > 0.01) {
+        const g = ctx.createRadialGradient(
+          skyFlash.x,
+          skyFlash.y,
+          10,
+          skyFlash.x,
+          skyFlash.y,
+          260
+        );
+        g.addColorStop(0, skyFlash.color);
+        g.addColorStop(1, "rgba(10,10,30,0)");
+        ctx.globalAlpha = skyFlash.alpha;
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.globalAlpha = 1;
+        skyFlash.alpha *= 0.92;
+      }
+
+      for (const s of stars) {
+        s.phase += s.speed;
+        const opacity = 0.2 + Math.abs(Math.sin(s.phase)) * 0.8;
+        ctx.fillStyle = `rgba(255, 252, 232, ${opacity})`;
+        ctx.fillRect(s.x, s.y, s.size, s.size);
+      }
+
+      if (ts - lastAuto > 1150 + Math.random() * 850) {
+        launchFirework();
+        lastAuto = ts;
+      }
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        const dx = r.targetX - r.x;
+        const dy = r.targetY - r.y;
+        const dist = Math.hypot(dx, dy);
+
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 8) r.trail.shift();
+
+        if (dist < r.speed + 6) {
+          explode(r.x, r.y, r.palette);
+          rockets.splice(i, 1);
+          continue;
+        }
+
+        r.x += (dx / dist) * r.speed;
+        r.y += (dy / dist) * r.speed;
+
+        for (let t = 0; t < r.trail.length; t++) {
+          ctx.fillStyle = r.color;
+          ctx.globalAlpha = (t + 1) / r.trail.length;
+          ctx.fillRect(r.trail[t].x - 2, r.trail[t].y - 2, 4, 4);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.trail.push({ x: p.x, y: p.y });
+        if (p.trail.length > 4) p.trail.shift();
+
+        p.vx *= p.drag;
+        p.vy *= p.drag;
+        p.vy += p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        const flicker = p.sparkle && Math.random() < 0.22 ? 0.35 : 1;
+        ctx.globalAlpha = Math.max(p.alpha * flicker, 0);
+        ctx.fillStyle = p.color;
+
+        for (let t = 0; t < p.trail.length; t++) {
+          ctx.globalAlpha = Math.max(p.alpha * (t / p.trail.length) * 0.45, 0);
+          ctx.fillRect(Math.round(p.trail[t].x), Math.round(p.trail[t].y), p.size - 1, p.size - 1);
+        }
+
+        ctx.globalAlpha = Math.max(p.alpha * flicker, 0);
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 10;
+        ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = 1;
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
