@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ♥</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pixel headers + clean readable body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-cream: #FFF9F0;
+            --card-white: #FFFFFF;
+            --ink-dark: #4A3728;
+            --pink-main: #FF8DA1;
+            --pink-soft: #FFD6DE;
+            --pink-dark: #D95D76;
+            --peach: #FFC3A0;
+            --gold: #FFD166;
+            --mint: #B8F2E6;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--ink-dark);
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(#FFE5EC 2px, transparent 2px),
+                radial-gradient(#FFE5EC 2px, var(--bg-cream) 2px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        .font-pixel {
+            font-family: 'Silkscreen', 'Press Start 2P', cursive;
+        }
+
+        .font-pixel-title {
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        /* Chunky Retro Pixel Borders using box-shadow */
+        .pixel-box {
+            background: var(--card-white);
+            border: 4px solid var(--ink-dark);
+            box-shadow: 
+                6px 6px 0px 0px rgba(74, 55, 40, 0.18),
+                inset -4px -4px 0px 0px #FCEEE3;
+            border-radius: 6px;
+        }
+
+        .pixel-box-pink {
+            background: var(--pink-soft);
+            border: 4px solid var(--ink-dark);
+            box-shadow: 6px 6px 0px 0px rgba(74, 55, 40, 0.18);
+            border-radius: 6px;
+        }
+
+        .pixel-btn {
+            font-family: 'Silkscreen', cursive;
+            background-color: var(--pink-main);
+            color: #fff;
+            border: 3px solid var(--ink-dark);
+            box-shadow: 0 4px 0 var(--ink-dark);
+            transition: transform 0.1s, box-shadow 0.1s, background-color 0.2s;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .pixel-btn:hover {
+            background-color: var(--pink-dark);
+        }
+
+        .pixel-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 var(--ink-dark);
+        }
+
+        .pixel-btn-gold {
+            background-color: var(--gold);
+            color: var(--ink-dark);
+        }
+
+        .pixel-btn-gold:hover {
+            background-color: #f4be41;
+        }
+
+        /* Keep uploaded photos CRISP & ORIGINAL QUALITY */
+        .photo-crisp {
+            image-rendering: auto;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+
+        /* Window Title Bar */
+        .window-bar {
+            background-color: var(--pink-main);
+            border-bottom: 4px solid var(--ink-dark);
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .window-dots span {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 2px solid var(--ink-dark);
+            margin-left: 4px;
+            border-radius: 2px;
+        }
+
+        /* Floating Hearts Animation */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.2) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: floatUp linear forwards;
+        }
+
+        /* Subtle Bounce for Envelope */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .animate-float {
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+
+        /* Star Twinkle */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.4; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+
+        .twinkle {
+            animation: twinkle 2s infinite ease-in-out;
+        }
+
+        /* Equalizer Bars */
+        @keyframes eqBar {
+            0%, 100% { height: 4px; }
+            50% { height: 18px; }
+        }
+
+        .eq-bar {
+            width: 4px;
+            height: 4px;
+            background-color: var(--pink-dark);
+            border-radius: 1px;
+        }
+
+        .eq-playing .eq-bar:nth-child(1) { animation: eqBar 0.6s infinite ease-in-out 0.1s; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqBar 0.8s infinite ease-in-out 0.3s; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqBar 0.5s infinite ease-in-out 0.0s; }
+        .eq-playing .eq-bar:nth-child(4) { animation: eqBar 0.7s infinite ease-in-out 0.2s; }
+
+        /* Polaroid Frame Hover */
+        .polaroid-card {
+            background: #FFFFFF;
+            border: 3px solid var(--ink-dark);
+            box-shadow: 4px 4px 0px var(--ink-dark);
+            padding: 10px 10px 18px 10px;
+            border-radius: 4px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .polaroid-card:hover {
+            transform: translateY(-4px) rotate(0deg) !important;
+            box-shadow: 6px 8px 0px var(--pink-main);
+            z-index: 10;
+        }
+
+        /* Smooth Screen Transition */
+        .fade-in {
+            animation: fadeIn 0.7s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- Background Decorative Pixel Stars -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <span class="twinkle absolute top-8 left-6 text-2xl select-none" style="color: #FFD166;">✦</span>
+        <span class="twinkle absolute top-20 right-10 text-xl select-none" style="color: #FF8DA1; animation-delay: 0.7s;">♥</span>
+        <span class="twinkle absolute bottom-24 left-8 text-2xl select-none" style="color: #FFC3A0; animation-delay: 1.2s;">✦</span>
+        <span class="twinkle absolute bottom-12 right-12 text-xl select-none" style="color: #FFD166; animation-delay: 0.4s;">★</span>
+        <span class="twinkle absolute top-1/2 left-3 text-lg select-none" style="color: #FF8DA1; animation-delay: 1.5s;">✦</span>
+    </div>
+
+    <!-- ==========================================
+         1. LANDING / ENVELOPE SCREEN
+    =========================================== -->
+    <div id="landingScreen" class="relative z-10 w-full max-w-md mx-auto text-center animate-float">
+        <div class="pixel-box overflow-hidden">
+            <div class="window-bar">
+                <span class="font-pixel text-xs text-white tracking-wider">NEW_MESSAGE.EXE</span>
+                <div class="window-dots">
+                    <span class="bg-[#FFD166]"></span>
+                    <span class="bg-[#B8F2E6]"></span>
+                    <span class="bg-white"></span>
+                </div>
+            </div>
+            
+            <div class="p-8 sm:p-10 flex flex-col items-center gap-6 bg-[#FFFDF9]">
+                <!-- Pixel Envelope SVG -->
+                <div class="relative w-36 h-28 flex items-center justify-center">
+                    <svg viewBox="0 0 120 90" class="w-full h-full drop-shadow-md">
+                        <!-- Envelope Base -->
+                        <rect x="6" y="14" width="108" height="70" fill="#FFE5EC" stroke="#4A3728" stroke-width="6" rx="4"/>
+                        <!-- Flap Lines -->
+                        <path d="M6 16 L60 54 L114 16" fill="#FFD6DE" stroke="#4A3728" stroke-width="6" stroke-linejoin="round"/>
+                        <!-- Pixel Heart Seal -->
+                        <g transform="translate(46, 36)">
+                            <rect x="4" y="0" width="8" height="4" fill="#FF4D6D"/>
+                            <rect x="16" y="0" width="8" height="4" fill="#FF4D6D"/>
+                            <rect x="0" y="4" width="28" height="8" fill="#FF4D6D"/>
+                            <rect x="4" y="12" width="20" height="4" fill="#FF4D6D"/>
+                            <rect x="8" y="16" width="12" height="4" fill="#FF4D6D"/>
+                            <rect x="12" y="20" width="4" height="4" fill="#FF4D6D"/>
+                            <!-- Shine -->
+                            <rect x="4" y="4" width="4" height="4" fill="#FFB3C1"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <div>
+                    <p class="font-pixel text-[11px] sm:text-xs text-[#D95D76] mb-2 uppercase tracking-widest">Incoming Surprise</p>
+                    <h1 class="font-pixel-title text-base sm:text-lg text-[#4A3728] leading-relaxed">
+                        Hey My Love! ♥
+                    </h1>
+                    <p class="text-sm sm:text-base font-semibold text-[#7A5E4B] mt-3">
+                        I made a little corner just for you.<br>Ready to open it?
+                    </p>
+                </div>
+
+                <button id="openSurpriseBtn" class="pixel-btn px-6 py-4 text-sm sm:text-base flex items-center gap-3">
+                    <span>♥</span>
+                    <span>OPEN SURPRISE</span>
+                    <span>♥</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         2. MAIN SURPRISE CONTENT (HIDDEN INITIALLY)
+    =========================================== -->
+    <main id="mainContent" class="hidden relative z-10 w-full max-w-3xl mx-auto flex flex-col gap-6 pb-12">
+
+        <!-- RETRO PIXEL MINI MUSIC PLAYER -->
+        <div class="pixel-box p-3 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 sticky top-3 z-40 bg-[#FFFDF9]/95 backdrop-blur-sm">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <!-- Album Disc / Equalizer -->
+                <div class="w-11 h-11 rounded border-[3px] border-[#4A3728] bg-[#FFD6DE] flex items-end justify-center gap-1 pb-2 shrink-0" id="eqContainer">
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <p class="font-pixel text-[10px] text-[#D95D76] uppercase tracking-wider">Now Playing</p>
+                    <p class="font-bold text-sm sm:text-base text-[#4A3728] truncate">Daylight - Taylor Swift</p>
+                    <p id="audioStatus" class="text-[11px] text-[#7A5E4B] font-semibold">Tap play or load daylight.mp3</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 w-full sm:w-auto justify-end flex-wrap">
+                <!-- Hidden Audio Element: Place daylight.mp3 in the same folder as this HTML file -->
+                <audio id="bgMusic" loop preload="auto">
+                    <source src="daylight.mp3" type="audio/mpeg">
+                </audio>
+
+                <button id="playPauseBtn" class="pixel-btn px-3 py-2 text-xs">▶ PLAY</button>
+                <button id="muteBtn" class="pixel-btn pixel-btn-gold px-3 py-2 text-xs" title="Mute/Unmute">🔊</button>
+                
+                <!-- Fallback: Load Local MP3 directly if testing offline -->
+                <label class="pixel-btn bg-[#B8F2E6] !text-[#4A3728] hover:!bg-[#95e4d4] px-3 py-2 text-[10px] cursor-pointer">
+                    LOAD MP3
+                    <input type="file" id="mp3FileInput" accept="audio/*" class="hidden">
+                </label>
+            </div>
+        </div>
+
+        <!-- LOVE LETTER WINDOW -->
+        <section class="pixel-box overflow-hidden fade-in">
+            <div class="window-bar">
+                <span class="font-pixel text-xs text-white tracking-wider">LOVE_LETTER.TXT</span>
+                <div class="window-dots">
+                    <span class="bg-[#FFD166]"></span>
+                    <span class="bg-[#B8F2E6]"></span>
+                    <span class="bg-white"></span>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-10 bg-[#FFFDF9]">
+                <div class="flex items-center justify-between border-b-2 border-dashed border-[#FFC3A0] pb-4 mb-6">
+                    <h2 class="font-pixel-title text-sm sm:text-base text-[#D95D76]">Hey my love.</h2>
+                    <span class="text-xs font-pixel bg-[#FFE5EC] text-[#D95D76] px-2 py-1 border-2 border-[#4A3728] rounded">DEC 2026</span>
+                </div>
+
+                <!-- EXACT LOVE LETTER TEXT -->
+                <div class="text-[15px] sm:text-[17px] leading-relaxed font-semibold text-[#4A3728] space-y-5 whitespace-pre-line">I hope alam mo gaano kita ka mahal. Hindi ko man napapakita palagi, pero lagi ko naman pinaparamdam sa'yo. I'm naiinis sa sarili ko because i have a memory of a goldfish WHAHAHA. I'm sorry if you were disappointed sakin na hindi ko matandaan ang mga paborito mong ulam, kulay at mannerism mo:(.
+
+But in my own way, I truly love you. I love you not because of simple reasons nohh. I love you because you're you. I love our little world when it's just us. I love how you smile and iwas sa kisses ko when we're in public. I love your little happy dance when kakain na tayong dalawa. I love your death stares when super kulit ko na HAHAHAHA, I love all of those loveyy. Hindi man ako matandain sa mga bagay, but there's still mga bagay na napapansin ko sa'yo. So, I wanna apologize kasi hindi ko masagot yung mga favorites mo:(. It's either hindi ko talaga alam, or hindi ko matandaan and im sorry. In 2 days marks our first new year together. More responsibility, more pressure, and syempre more gastos hehe. I love you truly, my love. In my own ways, i will give you the world my future BM. iloveyousomuchhh.</div>
+
+                <div class="mt-8 pt-4 border-t-2 border-dashed border-[#FFC3A0] flex justify-end">
+                    <p class="font-pixel text-sm sm:text-base text-[#D95D76]">-always, meee ♥</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHOTO GALLERY WINDOW (6 Crisp Photos) -->
+        <section class="pixel-box overflow-hidden fade-in" style="animation-delay: 0.15s;">
+            <div class="window-bar bg-[#FFC3A0]">
+                <span class="font-pixel text-xs text-[#4A3728] tracking-wider">OUR_MEMORIES.DIR (6)</span>
+                <div class="window-dots">
+                    <span class="bg-[#FF8DA1]"></span>
+                    <span class="bg-[#FFD166]"></span>
+                    <span class="bg-white"></span>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-8 bg-[#FFF9F0]">
+                <p class="text-center text-xs sm:text-sm font-bold text-[#7A5E4B] mb-6">
+                    Tap any photo to view it clearly (with rotate option) ✨
+                </p>
+
+                <!-- 6 Uploaded Photos Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    
+                    <!-- Photo 1 -->
+                    <div class="polaroid-card -rotate-1 cursor-pointer" onclick="openLightbox('1000020472.jpg', 'Us being cute 🐻')">
+                        <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border-2 border-[#4A3728] bg-[#FCEEE3]">
+                            <img src="1000020472.jpg" alt="Memory 1" class="photo-crisp w-full h-full object-cover" onerror="this.src='https://placehold.co/600x800/FFD6DE/4A3728?text=1000020472.jpg'">
+                        </div>
+                        <p class="font-pixel text-[10px] text-center mt-3 text-[#4A3728]">MEMORY #01 ♥</p>
+                    </div>
+
+                    <!-- Photo 2 -->
+                    <div class="polaroid-card rotate-1 cursor-pointer" onclick="openLightbox('1000020199.jpg', 'Movie/Date Memory 🎟️')">
+                        <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border-2 border-[#4A3728] bg-[#FCEEE3]">
+                            <img src="1000020199.jpg" alt="Memory 2" class="photo-crisp w-full h-full object-cover" onerror="this.src='https://placehold.co/600x800/FFC3A0/4A3728?text=1000020199.jpg'">
+                        </div>
+                        <p class="font-pixel text-[10px] text-center mt-3 text-[#4A3728]">MEMORY #02 ♥</p>
+                    </div>
+
+                    <!-- Photo 3 -->
+                    <div class="polaroid-card -rotate-2 cursor-pointer" onclick="openLightbox('1000019351.jpg', 'Always smiling with you 🐻')">
+                        <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border-2 border-[#4A3728] bg-[#FCEEE3]">
+                            <img src="1000019351.jpg" alt="Memory 3" class="photo-crisp w-full h-full object-cover" onerror="this.src='https://placehold.co/600x800/FFD166/4A3728?text=1000019351.jpg'">
+                        </div>
+                        <p class="font-pixel text-[10px] text-center mt-3 text-[#4A3728]">MEMORY #03 ♥</p>
+                    </div>
+
+                    <!-- Photo 4 -->
+                    <div class="polaroid-card rotate-2 cursor-pointer" onclick="openLightbox('1000019190.jpg', 'Photobooth favorites 🖤🤍')">
+                        <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border-2 border-[#4A3728] bg-[#FCEEE3]">
+                            <img src="1000019190.jpg" alt="Memory 4" class="photo-crisp w-full h-full object-cover" onerror="this.src='https://placehold.co/600x800/B8F2E6/4A3728?text=1000019190.jpg'">
+                        </div>
+                        <p class="font-pixel text-[10px] text-center mt-3 text-[#4A3728]">MEMORY #04 ♥</p>
+                    </div>
+
+                    <!-- Photo 5 -->
+                    <div class="polaroid-card -rotate-1 cursor-pointer" onclick="openLightbox('1000018988.jpg', 'My favorite person ♥')">
+                        <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border-2 border-[#4A3728] bg-[#FCEEE3]">
+                            <img src="1000018988.jpg" alt="Memory 5" class="photo-crisp w-full h-full object-cover" onerror="this.src='https://placehold.co/600x800/FFE5EC/4A3728?text=1000018988.jpg'">
+                        </div>
+                        <p class="font-pixel text-[10px] text-center mt-3 text-[#4A3728]">MEMORY #05 ♥</p>
+                    </div>
+
+                    <!-- Photo 6 (Sideways original - includes easy rotate inside lightbox) -->
+                    <div class="polaroid-card rotate-1 cursor-pointer" onclick="openLightbox('1000018891.jpg', 'Forever grateful for you 🐻')">
+                        <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border-2 border-[#4A3728] bg-[#FCEEE3]">
+                            <img src="1000018891.jpg" alt="Memory 6" class="photo-crisp w-full h-full object-cover" onerror="this.src='https://placehold.co/600x800/FFD6DE/4A3728?text=1000018891.jpg'">
+                        </div>
+                        <p class="font-pixel text-[10px] text-center mt-3 text-[#4A3728]">MEMORY #06 ♥</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER BADGE & REPLAY BUTTON -->
+        <footer class="flex flex-col items-center gap-4 mt-2 text-center">
+            <div class="pixel-box-pink px-5 py-2.5 inline-flex items-center gap-2">
+                <span class="text-[#D95D76]">✦</span>
+                <span class="font-pixel text-[11px] sm:text-xs text-[#4A3728]">First New Year Together • 2027</span>
+                <span class="text-[#D95D76]">✦</span>
+            </div>
+            
+            <button id="confettiBtn" class="pixel-btn pixel-btn-gold px-5 py-3 text-xs flex items-center gap-2">
+                <span>♥</span>
+                <span>REPLAY HEARTS</span>
+            </button>
+        </footer>
+    </main>
+
+    <!-- ==========================================
+         3. LIGHTBOX MODAL (WITH ROTATE BUTTON)
+    =========================================== -->
+    <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-[#4A3728]/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="pixel-box max-w-lg w-full overflow-hidden bg-[#FFFDF9]">
+            <div class="window-bar">
+                <span id="lightboxTitle" class="font-pixel text-[11px] text-white truncate pr-2">PHOTO_VIEW.PNG</span>
+                <button onclick="closeLightbox()" class="bg-white text-[#4A3728] font-pixel text-xs px-2 py-0.5 border-2 border-[#4A3728] rounded hover:bg-[#FFE5EC]">X</button>
+            </div>
+            <div class="p-4 flex flex-col items-center gap-4">
+                <div class="w-full max-h-[65vh] overflow-hidden flex items-center justify-center bg-[#FCEEE3] border-2 border-[#4A3728] rounded">
+                    <img id="lightboxImg" src="" alt="Zoomed Memory" class="photo-crisp max-h-[62vh] w-auto object-contain transition-transform duration-200">
+                </div>
+                <div class="flex items-center justify-center gap-3 w-full">
+                    <button onclick="rotateLightbox()" class="pixel-btn pixel-btn-gold px-4 py-2 text-xs">↻ ROTATE</button>
+                    <button onclick="closeLightbox()" class="pixel-btn px-4 py-2 text-xs">CLOSE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Elements
+        const landingScreen = document.getElementById('landingScreen');
+        const mainContent = document.getElementById('mainContent');
+        const openSurpriseBtn = document.getElementById('openSurpriseBtn');
+        const confettiBtn = document.getElementById('confettiBtn');
+
+        // Audio Elements
+        const bgMusic = document.getElementById('bgMusic');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const muteBtn = document.getElementById('muteBtn');
+        const eqContainer = document.getElementById('eqContainer');
+        const audioStatus = document.getElementById('audioStatus');
+        const mp3FileInput = document.getElementById('mp3FileInput');
+
+        // Lightbox State
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        let currentRotation = 0;
+
+        // Open Surprise Handler
+        openSurpriseBtn.addEventListener('click', () => {
+            landingScreen.style.display = 'none';
+            mainContent.classList.remove('hidden');
+            spawnHearts(28);
+            tryPlayMusic();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Replay Hearts Button
+        confettiBtn.addEventListener('click', () => {
+            spawnHearts(24);
+        });
+
+        // Floating Pixel Hearts Generator
+        function spawnHearts(count = 20) {
+            const colors = ['#FF4D6D', '#FF8DA1', '#FFD166', '#FFC3A0'];
+            const symbols = ['♥', '❤', '✦', '★'];
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    heart.style.left = Math.random() * 96 + 'vw';
+                    heart.style.fontSize = (Math.random() * 18 + 14) + 'px';
+                    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    heart.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 5500);
+                }, i * 90);
+            }
+        }
+
+        // Music Controls
+        function updateMusicUI(isPlaying) {
+            if (isPlaying) {
+                playPauseBtn.textContent = '❚❚ PAUSE';
+                eqContainer.classList.add('eq-playing');
+                audioStatus.textContent = 'Playing softly ♥';
+            } else {
+                playPauseBtn.textContent = '▶ PLAY';
+                eqContainer.classList.remove('eq-playing');
+                audioStatus.textContent = 'Paused';
+            }
+        }
+
+        function tryPlayMusic() {
+            bgMusic.play().then(() => {
+                updateMusicUI(true);
+            }).catch(() => {
+                updateMusicUI(false);
+                audioStatus.textContent = 'Add daylight.mp3 or tap LOAD MP3';
+            });
+        }
+
+        playPauseBtn.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                tryPlayMusic();
+            } else {
+                bgMusic.pause();
+                updateMusicUI(false);
+            }
+        });
+
+        muteBtn.addEventListener('click', () => {
+            bgMusic.muted = !bgMusic.muted;
+            muteBtn.textContent = bgMusic.muted ? '🔇' : '🔊';
+        });
+
+        // Allow loading a local MP3 file directly
+        mp3FileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const fileURL = URL.createObjectURL(file);
+                bgMusic.src = fileURL;
+                bgMusic.play().then(() => {
+                    updateMusicUI(true);
+                    audioStatus.textContent = 'Playing: ' + file.name;
+                }).catch(() => {
+                    audioStatus.textContent = 'Tap PLAY to start';
+                });
+            }
+        });
+
+        // Lightbox Functions
+        function openLightbox(src, title) {
+            currentRotation = 0;
+            lightboxImg.style.transform = `rotate(0deg)`;
+            lightboxImg.src = src;
+            lightboxTitle.textContent = title || 'PHOTO_VIEW.PNG';
+            lightboxModal.classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+        }
+
+        function rotateLightbox() {
+            currentRotation = (currentRotation + 90) % 360;
+            lightboxImg.style.transform = `rotate(${currentRotation}deg)`;
+        }
+
+        // Close lightbox on backdrop click
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
